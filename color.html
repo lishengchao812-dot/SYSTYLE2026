@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SYSTYLE 生源｜颜色详情</title>
+
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+
+body{
+
+margin:0;
+
+font-family:
+"Microsoft YaHei",
+Arial,
+sans-serif;
+
+background:#ffffff;
+
+color:#111;
+
+}
+
+
+
+header{
+
+padding:40px 45px 20px;
+
+border-bottom:1px solid #eee;
+
+}
+
+
+
+header h1{
+
+font-size:42px;
+
+margin:0;
+
+font-weight:900;
+
+letter-spacing:2px;
+
+}
+
+
+
+header h1 span{
+
+margin-left:15px;
+
+}
+
+
+
+header p{
+
+font-size:16px;
+
+letter-spacing:3px;
+
+color:#666;
+
+margin-top:10px;
+
+}
+
+
+
+
+
+.detail-box{
+
+display:flex;
+
+gap:40px;
+
+padding:45px;
+
+align-items:center;
+
+}
+
+
+
+#mainColor{
+
+width:360px;
+
+height:230px;
+
+border-radius:2px;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.12);
+
+}
+
+
+
+
+
+.info-box h1{
+
+font-size:36px;
+
+margin:0 0 10px;
+
+}
+
+
+
+.info-box h3{
+
+font-size:20px;
+
+font-weight:400;
+
+color:#555;
+
+}
+
+
+
+.info-box p{
+
+font-size:16px;
+
+line-height:30px;
+
+}
+
+
+
+
+
+.similar-title{
+
+margin:20px 45px;
+
+padding-bottom:15px;
+
+border-bottom:2px solid #111;
+
+font-size:32px;
+
+}
+
+
+
+.similar-title span{
+
+font-size:16px;
+
+color:#666;
+
+margin-left:20px;
+
+}
+
+
+
+
+
+.similar{
+
+display:grid;
+
+grid-template-columns:repeat(5,1fr);
+
+gap:30px;
+
+padding:30px 45px 60px;
+
+}
+
+
+
+.similar-card{
+
+cursor:pointer;
+
+}
+
+
+
+.small-color{
+
+height:120px;
+
+width:100%;
+
+}
+
+
+
+.similar-card p{
+
+font-size:18px;
+
+margin:12px 0 5px;
+
+}
+
+
+
+.similar-card span{
+
+display:block;
+
+font-size:14px;
+
+color:#666;
+
+line-height:24px;
+
+}
+
+
+
+
+@media(max-width:800px){
+
+
+.detail-box{
+
+flex-direction:column;
+
+padding:25px;
+
+}
+
+
+
+#mainColor{
+
+width:100%;
+
+}
+
+
+
+.similar{
+
+grid-template-columns:repeat(2,1fr);
+
+padding:20px;
+
+}
+
+
+.similar-title{
+
+margin:20px;
+
+}
+
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>SYSTYLE <span>生源</span></h1>
+
+<p>COLOR REFERENCE SYSTEM</p>
+
+</header>
+
+
+
+<div class="detail-box">
+
+
+<div id="mainColor"></div>
+
+
+<div class="info-box">
+
+<h1 id="colorName"></h1>
+
+<h3 id="english"></h3>
+
+<p id="cmyk"></p>
+
+<p id="rgb"></p>
+
+</div>
+
+
+</div>
+
+
+
+<h2 class="similar-title">
+
+相近色参考系列
+
+<span>
+SIMILAR COLOR SERIES
+</span>
+
+</h2>
+
+
+
+<div class="similar" id="similarBox">
+
+</div><script>
+
+
+const colors = {
+
+
+1:{
+name:"曜石黑",
+en:"Obsidian Black",
+hex:"#0F0D0D",
+cmyk:"C75 M68 Y65 K85",
+rgb:"RGB 15 13 13",
+
+similar:[
+"#151313",
+"#211D1D",
+"#302A28",
+"#403735",
+"#574A45",
+"#6B5B55",
+"#82736D",
+"#998C85",
+"#B8AEA7",
+"#D8D0CA"
+]
+
+},
+
+
+2:{
+name:"象牙白",
+en:"Ivory White",
+hex:"#F5F0E5",
+cmyk:"C5 M8 Y15 K0",
+rgb:"RGB 245 240 229",
+
+similar:[
+"#FAF7EF",
+"#F6EEDC",
+"#F2E4C9",
+"#EEDBB8",
+"#E8D0A8",
+"#DEC095",
+"#D4B382",
+"#C6A16B",
+"#B58D55",
+"#9D743F"
+]
+
+},
+
+
+3:{
+name:"岩灰银",
+en:"Rock Gray",
+hex:"#A7A7A7",
+cmyk:"C30 M22 Y20 K20",
+rgb:"RGB 167 167 167",
+
+similar:[
+"#D8D8D8",
+"#C8C8C8",
+"#B8B8B8",
+"#A7A7A7",
+"#969696",
+"#858585",
+"#747474",
+"#636363",
+"#525252",
+"#414141"
+]
+
+},
+
+
+4:{
+name:"古铜金",
+en:"Bronze Gold",
+hex:"#B98442",
+cmyk:"C25 M45 Y65 K20",
+rgb:"RGB 185 132 66",
+
+similar:[
+"#E4C28D",
+"#D9B173",
+"#CEA05D",
+"#C5904A",
+"#B98442",
+"#A76F35",
+"#925D2B",
+"#7B4C23",
+"#653B1B",
+"#512E14"
+]
+
+},
+
+
+5:{
+name:"龙血红",
+en:"Dragon Blood Red",
+hex:"#A90F24",
+cmyk:"C15 M95 Y85 K20",
+rgb:"RGB 169 15 36",
+
+similar:[
+"#F26B6B",
+"#E94B56",
+"#D92F42",
+"#C31C35",
+"#A90F24",
+"#900B20",
+"#760817",
+"#5E0613",
+"#42040D",
+"#280207"
+]
+
+},
+
+
+6:{
+name:"雾霾蓝",
+en:"Haze Blue",
+hex:"#6B95BE",
+cmyk:"C65 M35 Y20 K5",
+rgb:"RGB 107 149 190",
+
+similar:[
+"#D9E7F2",
+"#C1D8EA",
+"#A9C8DF",
+"#91B6D3",
+"#7AA5C8",
+"#6B95BE",
+"#587EA5",
+"#45698D",
+"#334E6B",
+"#22364A"
+]
+
+},
+
+
+7:{
+name:"冰川绿",
+en:"Glacier Green",
+hex:"#86BCAA",
+cmyk:"C55 M10 Y40 K5",
+rgb:"RGB 134 188 170",
+
+similar:[
+"#E6F3ED",
+"#CDE8DD",
+"#B5DDCD",
+"#9CD0BB",
+"#86BCAA",
+"#6CA994",
+"#568B78",
+"#416C5D",
+"#2D5043",
+"#19352D"
+]
+
+},
+
+
+8:{
+name:"奶油杏",
+en:"Cream Apricot",
+hex:"#EED39A",
+cmyk:"C10 M18 Y35 K0",
+rgb:"RGB 238 211 154",
+
+similar:[
+"#FFF8E9",
+"#FAEFD5",
+"#F7E5C1",
+"#F2DBAC",
+"#EED39A",
+"#E3C07D",
+"#D5A95D",
+"#C39145",
+"#A97832",
+"#875A25"
+]
+
+},
+
+
+9:{
+name:"珊瑚橙",
+en:"Coral Orange",
+hex:"#F27655",
+cmyk:"C5 M65 Y75 K0",
+rgb:"RGB 242 118 85",
+
+similar:[
+"#FFD6CA",
+"#FFC0AE",
+"#FFA58E",
+"#F98B70",
+"#F27655",
+"#DE5C40",
+"#C44732",
+"#A93424",
+"#852519",
+"#5E160F"
+]
+
+},
+
+
+10:{
+name:"玫瑰粉",
+en:"Rose Pink",
+hex:"#D45A91",
+cmyk:"C10 M70 Y25 K0",
+rgb:"RGB 212 90 145",
+
+similar:[
+"#F8D7E5",
+"#F1BDD2",
+"#EAA5C2",
+"#DE82A8",
+"#D45A91",
+"#B84678",
+"#96365F",
+"#762747",
+"#551A33",
+"#351020"
+]
+
+},11:{
+name:"深咖啡",
+en:"Dark Coffee",
+hex:"#4F3E2D",
+cmyk:"C45 M55 Y65 K45",
+rgb:"RGB 79 62 45",
+
+similar:[
+"#E8D2B8",
+"#D6B18A",
+"#C29468",
+"#A9784E",
+"#8B5E38",
+"#6E482B",
+"#4F3E2D",
+"#39291D",
+"#251A12",
+"#140D08"
+]
+
+},
+
+
+12:{
+name:"橄榄军绿",
+en:"Olive Green",
+hex:"#60753A",
+cmyk:"C55 M35 Y65 K35",
+rgb:"RGB 96 117 58",
+
+similar:[
+"#E0E8C5",
+"#C8D69B",
+"#B0C274",
+"#91A653",
+"#758A3F",
+"#60753A",
+"#4D612F",
+"#394923",
+"#283518",
+"#18200D"
+]
+
+},
+
+
+13:{
+name:"酒红紫",
+en:"Burgundy Purple",
+hex:"#791B39",
+cmyk:"C35 M90 Y55 K35",
+rgb:"RGB 121 27 57",
+
+similar:[
+"#F2C1CD",
+"#E39AAA",
+"#D2718A",
+"#B9506C",
+"#963A56",
+"#791B39",
+"#60142D",
+"#470E21",
+"#2E0815",
+"#17040A"
+]
+
+},
+
+
+14:{
+name:"午夜蓝",
+en:"Midnight Blue",
+hex:"#182847",
+cmyk:"C90 M65 Y35 K45",
+rgb:"RGB 24 40 71",
+
+similar:[
+"#C6D4EE",
+"#99AFD6",
+"#718DC0",
+"#526EA5",
+"#344F82",
+"#182847",
+"#122038",
+"#0C1628",
+"#070E1A",
+"#03060D"
+]
+
+},
+
+
+15:{
+name:"焦糖棕",
+en:"Caramel Brown",
+hex:"#B8783A",
+cmyk:"C20 M45 Y65 K15",
+rgb:"RGB 184 120 58",
+
+similar:[
+"#F4DBB8",
+"#EBC18E",
+"#DCA365",
+"#C88A4B",
+"#B8783A",
+"#995E2D",
+"#7D481F",
+"#603515",
+"#42240D",
+"#251306"
+]
+
+},
+
+
+16:{
+name:"电光蓝",
+en:"Electric Blue",
+hex:"#0066C7",
+cmyk:"C100 M55 Y0 K0",
+rgb:"RGB 0 102 199",
+
+similar:[
+"#C7E5FF",
+"#91C9FF",
+"#5AA9EF",
+"#2789D9",
+"#0066C7",
+"#0052A1",
+"#003D79",
+"#002A52",
+"#00172E",
+"#000A18"
+]
+
+},
+
+
+17:{
+name:"荧光黄绿",
+en:"Neon Yellow Green",
+hex:"#8DD000",
+cmyk:"C45 M0 Y100 K0",
+rgb:"RGB 141 208 0",
+
+similar:[
+"#F1FFD5",
+"#DDFF96",
+"#C7F55A",
+"#AEE52B",
+"#8DD000",
+"#70AC00",
+"#548300",
+"#3B5B00",
+"#223500",
+"#111A00"
+]
+
+},
+
+
+18:{
+name:"紫罗兰",
+en:"Violet",
+hex:"#56338D",
+cmyk:"C70 M80 Y0 K0",
+rgb:"RGB 86 51 141",
+
+similar:[
+"#E6DDF5",
+"#CCB9E8",
+"#B092D5",
+"#8B69BD",
+"#704AA5",
+"#56338D",
+"#42266D",
+"#301B50",
+"#201132",
+"#100818"
+]
+
+},
+
+
+19:{
+name:"液态红",
+en:"Liquid Red",
+hex:"#D9002B",
+cmyk:"C15 M100 Y90 K10",
+rgb:"RGB 217 0 43",
+
+similar:[
+"#FFD3DC",
+"#FF9EB1",
+"#FA6B86",
+"#EA385A",
+"#D9002B",
+"#B60025",
+"#8D001C",
+"#650014",
+"#3C000C",
+"#1E0006"
+]
+
+},
+
+
+20:{
+name:"金属银",
+en:"Metal Silver",
+hex:"#BFBFBF",
+cmyk:"C0 M0 Y0 K30",
+rgb:"RGB 191 191 191",
+
+similar:[
+"#F5F5F5",
+"#E5E5E5",
+"#D2D2D2",
+"#BFBFBF",
+"#A6A6A6",
+"#8C8C8C",
+"#707070",
+"#555555",
+"#383838",
+"#202020"
+]
+
+}
+
+
+};
+
+
+
+// 当前颜色
+
+let id=new URLSearchParams(location.search).get("id");
+
+let data=colors[id] || colors[1];
+
+
+
+// 主色显示
+
+document.getElementById("mainColor").style.background=data.hex;
+
+document.getElementById("colorName").innerHTML=data.name;
+
+document.getElementById("english").innerHTML=data.en;
+
+document.getElementById("cmyk").innerHTML="CMYK："+data.cmyk;
+
+document.getElementById("rgb").innerHTML=data.rgb;
+
+
+
+
+// HEX转RGB
+
+function hexToRgb(hex){
+
+hex=hex.replace("#","");
+
+return {
+
+r:parseInt(hex.substring(0,2),16),
+
+g:parseInt(hex.substring(2,4),16),
+
+b:parseInt(hex.substring(4,6),16)
+
+};
+
+}
+
+
+
+
+// RGB转CMYK
+
+function rgbToCmyk(r,g,b){
+
+
+let R=r/255;
+
+let G=g/255;
+
+let B=b/255;
+
+
+let K=1-Math.max(R,G,B);
+
+
+if(K===1){
+
+return "C0 M0 Y0 K100";
+
+}
+
+
+let C=(1-R-K)/(1-K);
+
+let M=(1-G-K)/(1-K);
+
+let Y=(1-B-K)/(1-K);
+
+
+return "C"+
+Math.round(C*100)+
+" M"+
+Math.round(M*100)+
+" Y"+
+Math.round(Y*100)+
+" K"+
+Math.round(K*100);
+
+}
+
+
+
+
+// 生成相近色
+
+
+let box=document.getElementById("similarBox");
+
+
+data.similar.forEach(function(c,index){
+
+
+let rgb=hexToRgb(c);
+
+let cmyk=rgbToCmyk(
+rgb.r,
+rgb.g,
+rgb.b
+);
+
+
+
+box.innerHTML += `
+
+<div class="similar-card">
+
+
+<div class="small-color"
+style="background:${c}">
+</div>
+
+
+<p>${data.name}-${index+1}</p>
+
+
+<span>HEX ${c}</span>
+
+<span>
+RGB ${rgb.r} ${rgb.g} ${rgb.b}
+</span>
+
+<span>
+${cmyk}
+</span>
+
+
+</div>
+
+`;
+
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>
